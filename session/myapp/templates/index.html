@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Главная</title>
+</head>
+
+<body>
+    <table>
+        <thead>
+            <th>Фамилия</th>
+            <th>Имя</th>
+            <th>Отчество</th>
+            <th>Пол</th>
+            <th>Дата рождения</th>
+            <th>Группа</th>
+            <th>Автобиография</th>
+            <th>Фотография</th>
+            <th>Оценка1</th>
+            <th>Оценка2</th>
+            <th>Оценка3</th>
+            <th>Оценка4</th>
+            <th>Результат</th>
+        </thead>
+        {% for student in student %}
+        <tr>
+            <td>{{ student.surname }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.patronymic }}</td>
+            <td>{{ student.gender }}</td>
+            <td>{{ student.date_of_birth }}</td>
+            <td>{{ student.group }}</td>
+            <td>{{ student.autobiography }}</td>
+            <td>{{ student.photography }}</td>
+            <a href="edit/{{client.id}}">Изменить</a>
+            {% for session in sessions %}
+            {% if session.student_id == client.id %}
+            
+        <tr>
+            <td>{{ session.grade1 }}</td>
+            <td>{{ session.grade2 }}</td>
+            <td>{{ session.grade3 }}</td>
+            <td>{{ session.grade4 }}</td>
+            <td>{{ session.result }}</td>
+        </tr>
+        </tr>
+        {% endif %}
+        {% endfor %}
+        {% endfor %}
+    </table>
+    <a href="create/{{client.id}}">Добавить</a>
+     
+</body>
+
+</html>
